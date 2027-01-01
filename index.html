@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Condolence List Maker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230b3a66%22/%3E%3Cpath%20d%3D%22M190%20396L306%20208C344%20142%20318%20100%20256%20100S168%20142%20206%20208L322%20396%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2246%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A tracker for condolence contribution lists. Save and update lists, see dashboard totals and reports in UGX, and copy a formatted WhatsApp message.">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d9d9de;--accent:#0071e3;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a6;--line:#3a3a3c;--accent:#2997ff;--on:#001830;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a6;--line:#3a3a3c;--accent:#2997ff;--on:#001830;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.05rem;margin:0 0 10px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);padding:4px;border-radius:14px;margin:14px 0}
+section,.stat{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats .stat{margin:0}
+.stats{margin-bottom:12px}
+.stat b{display:block;font-size:1.3rem;overflow-wrap:anywhere}.stat span,small,label{color:var(--mute);font-size:.88rem}
+label{display:block;margin:8px 0 4px}
+input,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:11px;padding:9px 12px;cursor:pointer;background:var(--bg);color:var(--ink);display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none}
+nav button{background:none;flex-direction:column;gap:2px;font-size:.78rem;padding:7px 2px}nav button[aria-current=page]{background:var(--card)}
+.primary{background:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:grid;gap:6px;margin-bottom:8px;align-items:center}
+.m{grid-template-columns:22px minmax(0,1fr) 88px 40px}.c{grid-template-columns:minmax(0,1fr) 40px}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.line{display:flex;justify-content:space-between;gap:10px}
+.bar{height:8px;border-radius:4px;background:var(--accent);min-width:2px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+pre{background:var(--bg);border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.check{display:flex;gap:8px;align-items:center;color:var(--ink)}.check input{width:auto}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+footer{text-align:center;color:var(--mute);font-size:.85rem}
+summary{cursor:pointer;font-weight:600;padding:11px 0}details{border-top:1px solid var(--line)}.wait{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:-2px 0 10px 28px}
+[hidden]{display:none!important}
+@media print{header button,nav,.acts,footer,#backup{display:none!important}body{background:#fff}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0b3a66">
+</head>
+<body>
+<div class="wrap">
+<header><div style="display:flex;gap:10px;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect aria-hidden="true" style="width:40px;height:40px;fill:none" rx="112" fill="#0b3a66"/><path d="M190 396L306 208C344 142 318 100 256 100S168 142 206 208L322 396" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Condolence lists</h1></div><button id="theme" aria-label="Switch light or dark mode"></button></header>
+<nav id="nav"></nav>
+<p id="status" role="status" style="color:var(--mute);margin:0 0 8px"></p>
+<main id="view"></main>
+<footer>By Orono Sam</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),KEY='condolence-v2';
+const P={dash:'M4 13h6V4H4zm10 7h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',report:'M5 20V10M12 20V4M19 20v-7',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',copy:'M9 9h11v11H9zM5 15H4V4h11v1',send:'M21 3L3 10l7 3 3 7z',theme:'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ugx=n=>'UGX '+n.toLocaleString('en-US');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const blank=(from)=>({id:Date.now()+''+Math.random().toString(36).slice(2,6),date:today(),person:'',loss:'',custom:'',members:[{n:'',a:''}],contacts:from?[...from.contacts]:[''],payee:from?from.payee:'',next:true,showTotal:false});
+let db={lists:[],cur:null},tab='dash',armed='';
+try{
+ const v=JSON.parse(localStorage.getItem(KEY));
+ if(v&&v.lists)db=v;else{const o=JSON.parse(localStorage.getItem('condolence-v1'));if(o&&o.members){const l={...blank(),...o};db={lists:[l],cur:l.id}}}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){$('status').textContent='This device did not save the change. Copy a backup.'}};
+// one entry per person per list: the one with money received wins
+const paid=l=>{const U=new Map();l.members.forEach(m=>{if(!m.n.trim())return;const k=canon(key(m.n)),o=U.get(k);if(!o||(!amt(o)&&amt(m)))U.set(k,m)});return l.members.filter(m=>U.get(canon(key(m.n)))===m)};
+const dup=(l,m)=>!!m.n.trim()&&!paid(l).includes(m);
+const amt=m=>m.w?0:Number(m.a||0);
+const sum=l=>paid(l).reduce((t,m)=>t+amt(m),0);
+const key=n=>n.toLowerCase().replace(/\s+/g,' ').trim();
+const canon=k=>{const seen=new Set();while(db.alias&&db.alias[k]&&!seen.has(k)){seen.add(k);k=db.alias[k]}return k};
+function people(){
+ const P={};
+ db.lists.forEach(l=>paid(l).forEach(m=>{const k=canon(key(m.n)),p=P[k]||(P[k]={k,n:m.n.trim(),t:0,last:'',h:{}});
+  const h=p.h[l.id]||(p.h[l.id]={l,t:0});h.t+=amt(m);p.t+=amt(m);if(amt(m))p.last=m.a}));
+ return Object.values(P).sort((a,b)=>a.n.localeCompare(b.n));
+}
+const core=n=>key(n).replace(/[^a-z0-9 ]/g,' ').split(' ').filter(w=>w&&!/^(mr|mrs|ms|miss|dr|rev|haji|hajjat|family)$/.test(w)).sort();
+function dist(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,r[j]+1,r[j-1]+(a[i-1]!==b[j-1]));r=c}return r[b.length]}
+function matches(P){
+ const out=[],no=new Set(db.no||[]),C=P.map(p=>core(p.n));
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+  const a=C[i],b=C[j],x=a.join(' '),y=b.join(' ');if(!x||!y||no.has(P[i].k+'|'+P[j].k))continue;
+  const sub=Math.min(a.length,b.length)>1&&(a.every(w=>b.includes(w))||b.every(w=>a.includes(w)));
+  if(x===y||sub||(Math.min(x.length,y.length)>7&&dist(x,y)<=2))out.push([P[i],P[j]]);
+ }
+ return out;
+}
+const open=new Set();
+const fold=(id,title,body)=>`<details data-o="${esc(id)}" ${open.has(id)?'open':''}><summary>${title}</summary>${body}</details>`;
+const name=l=>l.custom.trim()||l.person.trim()||'Untitled list';
+const cur=()=>db.lists.find(l=>l.id===db.cur);
+function message(l){
+ const title=l.custom.trim()||`CONDOLENCES LIST FOR ${l.person.trim()||'________'} WHO HAS LOST ${l.loss.trim()||'________'}`;
+ const out=[`*${title.toUpperCase()}*`,'',...paid(l).map((m,i)=>`${i+1}. ${m.n.trim()}${amt(m)?' '+m.a:''}`)];
+ if(l.next)out.push(`${paid(l).length+1}. `);
+ if(l.showTotal)out.push('',`*Total: ${ugx(sum(l))}*`);
+ const nums=l.contacts.map(c=>c.trim()).filter(Boolean);
+ if(nums.length)out.push('',`*Send to* ${nums.join(' / ')}${l.payee.trim()?` in the names of *${l.payee.trim()}*`:''}`);
+ return out.join('\n');
+}
+const btn=(act,label,ic,cls='',id='')=>`<button class="${cls}" data-act="${act}" data-id="${id}">${ic?icon(ic):''}${label}</button>`;
+const stats=a=>`<div class="stats">${a.map(([v,t])=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+const views={
+dash(){
+ const L=db.lists,total=L.reduce((t,l)=>t+sum(l),0),n=L.reduce((t,l)=>t+paid(l).filter(amt).length,0),max=Math.max(1,...L.map(sum));
+ return stats([[ugx(total),'Total collected'],[L.length,'Saved lists'],[people().length,'Unique members'],[ugx(n?Math.round(total/n):0),'Average contribution']])+
+ `<section><h2>Collected per list</h2>${[...L].reverse().map(l=>`<div class="item"><div class="line"><span>${esc(name(l))}</span><strong>${ugx(sum(l))}</strong></div><div class="bar" style="width:${sum(l)/max*100}%"></div></div>`).join('')}<div class="acts">${btn('new','New list','plus','primary')}</div></section>
+ <section id="backup"><h2>Backup</h2><small>Lists are saved in this browser only.</small><div class="acts">${btn('backup','Copy backup','copy')}${btn('restore','Restore from box','')}</div><label for="bk">Backup text</label><textarea id="bk" rows="2" placeholder="Paste a backup here to restore"></textarea></section>`;
+},
+all(){
+ return `<section><h2>All lists</h2>${db.lists.length?'':'<p>No lists yet.</p>'}${[...db.lists].reverse().map(l=>fold(l.id,esc(name(l)),
+ `<small>${esc(l.date)}, ${paid(l).length} members, ${ugx(sum(l))}</small><div class="scroll"><table>${paid(l).map((m,i)=>`<tr><td>${i+1}. ${esc(m.n)}</td><td>${amt(m)?ugx(amt(m)):'Not yet'}</td></tr>`).join('')}</table></div><div class="acts">${btn('open','Update','list','',l.id)}${btn('copyl','Copy message','copy','',l.id)}${btn('del',armed===l.id?'Tap again to delete':'Delete','x','',l.id)}</div>`)).join('')}<div class="acts">${btn('new','New list','plus','primary')}</div></section>`;
+},
+members(){
+ const P=people(),M=matches(P).slice(0,8);
+ return (M.length?`<section><h2>Possibly the same person</h2>${M.map(([a,b])=>`<div class="item">${esc(a.n)}<br>${esc(b.n)}<div class="acts">${btn('same','Same person','','primary',esc(a.k+'|'+b.k))}${btn('diff','Different','','',esc(a.k+'|'+b.k))}</div></div>`).join('')}</section>`:'')+
+ `<section><h2>Members (${P.length})</h2><input data-find="who" aria-label="Search members" placeholder="Search a name">${P.map(p=>`<div data-n="who">${fold('p:'+p.k,`${esc(p.n)} <small>${ugx(p.t)}</small>`,`<table>${Object.values(p.h).map(h=>`<tr><td>${esc(name(h.l))}<br><small>${esc(h.l.date)}</small></td><td>${h.t?ugx(h.t):'Not yet'}</td></tr>`).join('')}</table>`)}</div>`).join('')}</section>`;
+},
+edit(){
+ const l=cur();if(!l)return `<section><p>Pick a list on the dashboard, or start one.</p>${btn('new','New list','plus','primary')}</section>`;
+ const f=(k,t,h='')=>`<label for="${k}">${t}</label><input id="${k}" data-k="${k}" value="${esc(l[k])}" placeholder="${h}">`;
+ return `<section><h2>Title</h2>${f('person','Bereaved member','e.g. Mr Okello James')}${f('loss','Who has been lost','e.g. a father')}${f('custom','Custom title (optional)')}<label for="date">Date</label><input type="date" id="date" data-k="date" value="${esc(l.date)}"></section>
+ <section><h2>Members (UGX)</h2>${l.members.map((m,i)=>`<div class="row m"><small>${i+1}</small><input data-m="${i}" data-f="n" aria-label="Member name" placeholder="Name" value="${esc(m.n)}"><input data-m="${i}" data-f="a" aria-label="Amount in UGX" placeholder="Amount" inputmode="numeric" value="${esc(m.a)}"><button data-act="rm" data-id="${i}" aria-label="Remove member">${icon('x')}</button></div>${m.w?`<div class="wait"><small>Last amount, not yet received</small>${btn('got','Mark received','','',i)}</div>`:''}<div class="wait" data-dup="${i}" ${dup(l,m)?'':'hidden'}><small>Name already on this list, not counted</small></div>`).join('')}${btn('add','Add member','plus','primary')}
+ <label for="paste">Paste an existing list</label><textarea id="paste" rows="3" placeholder="1. Name 10000"></textarea><div class="acts">${btn('import','Add pasted members','')}</div>
+ <label class="check"><input type="checkbox" data-k="next" ${l.next?'checked':''}> Leave the next number blank</label><label class="check"><input type="checkbox" data-k="showTotal" ${l.showTotal?'checked':''}> Include total in message</label></section>
+ <section><h2>Where to send money</h2>${l.contacts.map((c,i)=>`<div class="row c"><input type="tel" data-c="${i}" aria-label="Phone number" value="${esc(c)}"><button data-act="rmc" data-id="${i}" aria-label="Remove number">${icon('x')}</button></div>`).join('')}${btn('addc','Add number','plus')}${f('payee','Registered names')}</section>
+ <section><h2>WhatsApp message</h2><strong id="tot">${paid(l).length} members, ${ugx(sum(l))}</strong><pre id="pre">${esc(message(l))}</pre><div class="acts">${btn('copy','Copy','copy','primary')}<a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(message(l))}">${icon('send')}Open in WhatsApp</a></div></section>`;
+},
+};
+function render(){
+ $('nav').innerHTML=[['dash','Dashboard','dash'],['edit','List','plus'],['all','All lists','list'],['members','Members','report']].map(([k,t,ic])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${icon(ic)}${t}</button>`).join('');
+ $('view').innerHTML=views[tab]();
+}
+function live(){
+ const l=cur(),m=message(l);save();
+ $('pre').textContent=m;document.querySelectorAll('[data-dup]').forEach(x=>x.hidden=!dup(l,l.members[x.dataset.dup]));$('tot').textContent=`${paid(l).length} members, ${ugx(sum(l))}`;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(m);
+}
+async function copy(t){
+ let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ $('status').textContent=ok?'Copied.':'Could not copy. Select the text and copy it by hand.';
+ if(!ok&&$('bk'))$('bk').value=t;
+}
+document.addEventListener('toggle',e=>{const k=e.target.dataset.o;if(k)e.target.open?open.add(k):open.delete(k)},true);
+document.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset,l=cur();
+ if(d.find){document.querySelectorAll(`[data-n="${d.find}"]`).forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(t.value.toLowerCase()));return}
+ if(!l)return;
+ if(d.k)l[d.k]=t.type==='checkbox'?t.checked:t.value;
+ else if(d.m){if(d.f==='a'){t.value=t.value.replace(/\D/g,'');l.members[d.m].w=false}l.members[d.m][d.f]=t.value}
+ else if(d.c)l.contacts[d.c]=t.value;
+ else return;
+ live();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.id==='theme')return;
+ $('status').textContent='';
+ if(b.dataset.tab){tab=b.dataset.tab;render();return}
+ const {act,id}=b.dataset,l=cur();
+ if(act!=='del')armed='';
+ if(act==='new'){const n=blank(db.lists.at(-1));db.lists.push(n);db.cur=n.id;tab='edit'}
+ if(act==='open'){db.cur=id;tab='edit'}
+
+ if(act==='copyl'){copy(message(db.lists.find(x=>x.id===id)));return}
+ if(act==='got')l.members[id].w=false;
+ if(act==='same'){const [a,z]=id.split('|');(db.alias=db.alias||{})[canon(z)]=canon(a)}
+ if(act==='diff')(db.no=db.no||[]).push(id);
+ if(act==='del'){if(armed===id){db.lists=db.lists.filter(x=>x.id!==id);if(db.cur===id)db.cur=null;armed=''}else armed=id}
+ if(act==='add')l.members.push({n:'',a:''});
+ if(act==='rm')l.members.splice(id,1);
+ if(act==='addc')l.contacts.push('');
+ if(act==='rmc')l.contacts.splice(id,1);
+ if(act==='copy'){copy(message(l));return}
+ if(act==='backup'){copy(JSON.stringify(db));return}
+ if(act==='restore'){
+  try{const v=JSON.parse($('bk').value);if(!Array.isArray(v.lists))throw 0;
+   const have=new Set(db.lists.map(x=>x.id));db.lists.push(...v.lists.filter(x=>!have.has(x.id)));db.alias={...db.alias,...v.alias};db.no=[...new Set([...(db.no||[]),...(v.no||[])])];save();render();$('status').textContent='Backup restored.'}
+  catch(_){$('status').textContent='That is not a backup. Paste the full backup text.'}
+  return;
+ }
+ if(act==='import'){
+  const found=[];
+  for(const line of $('paste').value.split('\n')){
+   const x=line.match(/^\s*\d{1,3}\s*[.)]\s*(.*)$/);if(!x)continue;
+   const p=x[1].trim().match(/^(.*?)[\s:=-]*(\d[\d,]{2,})?\s*(\/=)?$/);
+   if(p&&p[1])found.push({n:p[1],a:(p[2]||'').replace(/,/g,'')});
+  }
+  if(!found.length){$('status').textContent='No numbered names found. Use lines like: 1. Name 5000';return}
+  const have=new Set(paid(l).map(m=>canon(key(m.n)))),add=found.filter(m=>{const k=canon(key(m.n));if(have.has(k))return false;have.add(k);return true});
+  l.members=[...l.members.filter(m=>m.n.trim()),...add];$('status').textContent=`Added ${add.length} members, skipped ${found.length-add.length} already on the list.`;
+ }
+ save();render();
+});
+$('theme').innerHTML=icon('theme');
+$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('condolence-theme',r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem('condolence-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
